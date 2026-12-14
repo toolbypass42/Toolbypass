@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tool Bypass Link</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Arial, sans-serif; }
+
+  /* 🌈 NỀN CẦU VỒNG */
+  body {
+    background: linear-gradient(135deg,
+      #ff0000, #ff8000, #ffff00, #00ff00,
+      #00ffff, #0080ff, #8000ff, #ff00ff, #ff0000);
+    background-size: 400% 400%;
+    animation: rainbowBG 12s ease infinite;
+    color: #111;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    padding: 20px 12px;
+  }
+  @keyframes rainbowBG {
+    0%   { background-position: 0% 50%; }
+    50%  { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* 💗 VIỀN HỒNG */
+  .container {
+    width: 100%;
+    max-width: 520px;
+    background: #ffffff;
+    border: 4px solid #ff1493;
+    border-radius: 16px;
+    padding: 18px 16px 24px;
+    box-shadow: 0 0 25px rgba(255, 20, 147, 0.75),
+                0 0 45px rgba(255, 20, 147, 0.45);
+  }
+
+  h1 {
+    text-align: center;
+    font-size: 20px;
+    color: #ff1493;
+    margin-bottom: 14px;
+    letter-spacing: 0.5px;
+    text-shadow: 0 0 6px rgba(255, 20, 147, 0.5);
+  }
+  .section-title {
+    font-size: 14px; font-weight: 700; color: #111; margin: 14px 0 8px;
+  }
+  .links {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .link-btn {
+    background: #111;
+    color: #fff;
+    border: 2px solid #ff1493;
+    border-radius: 8px;
+    padding: 10px 6px;
+    font-size: 13px;
+    cursor: pointer;
+    text-align: center;
+    transition: 0.2s;
+  }
+  .link-btn:hover { background: #ff1493; color: #fff; }
+  .link-btn.active {
+    background: #ff1493;
+    color: #fff;
+    box-shadow: 0 0 12px #ff1493;
+  }
+  .hint {
+    font-size: 12px; color: #555; margin-top: 6px; text-align: center;
+  }
+  input[type="text"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #ff1493;
+    border-radius: 8px;
+    font-size: 14px;
+    background: #fff;
+    color: #111;
+    outline: none;
+    margin-top: 8px;
+  }
+  input[type="text"]:focus { box-shadow: 0 0 10px #ff1493; }
+  .bypass-btn {
+    width: 100%;
+    margin-top: 14px;
+    padding: 14px;
+    background: #111;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    border: 2px solid #ff1493;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+    letter-spacing: 1px;
+  }
+  .bypass-btn:hover:not(:disabled) { background: #ff1493; }
+  .bypass-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+  .error {
+    color: #e00000; font-weight: 700; font-size: 14px;
+    margin-top: 12px; text-align: center; min-height: 20px;
+  }
+  .status-box {
+    margin-top: 16px;
+    border: 2px solid #ff1493;
+    border-radius: 10px;
+    background: #fff;
+    padding: 12px 14px;
+    display: none;
+  }
+  .status-row {
+    display: flex; justify-content: space-between;
+    font-size: 13px; padding: 4px 0;
+    border-bottom: 1px dashed #ddd;
+  }
+  .status-row:last-child { border-bottom: none; }
+  .status-row b { color: #ff1493; }
+  .log {
+    margin-top: 12px; font-size: 13px; color: #111; line-height: 1.8;
+  }
+  .log .ok { color: #00a651; font-weight: 700; }
+  .result {
+    margin-top: 14px;
+    padding: 12px;
+    border: 2px dashed #ff1493;
+    border-radius: 10px;
+    background: #fff0f7;
+    font-size: 14px;
+    word-break: break-all;
+    display: none;
+  }
+  .result a { color: #ff1493; font-weight: 700; text-decoration: none; }
+  .result a:hover { text-decoration: underline; }
+  .final {
+    margin-top: 12px; text-align: center;
+    font-weight: 800; color: #00a651; font-size: 15px;
+    display: none;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>⚡ TOOL BYPASS LINK ⚡</h1>
+
+  <div class="section-title">Chọn dịch vụ rút gọn link:</div>
+  <div class="links" id="linkList">
+    <div class="link-btn" data-name="Yeumoney.com">Yeumoney.com</div>
+    <div class="link-btn" data-name="azlink.io">azlink.io</div>
+    <div class="link-btn" data-name="Gtraffic.io">Gtraffic.io</div>
+    <div class="link-btn" data-name="Link4m">Link4m</div>
+    <div class="link-btn" data-name="Layma.net">Layma.net</div>
+    <div class="link-btn" data-name="Traffic4k.com">Traffic4k.com</div>
+    <div class="link-btn" data-name="Site2s.com">Site2s.com</div>
+    <div class="link-btn" data-name="Bbmkt.com">Bbmkt.com</div>
+    <div class="link-btn" data-name="Ontop.link">Ontop.link</div>
+    <div class="link-btn" data-name="Link999.win">Link999.win</div>
+  </div>
+  <div class="hint">Ấn chọn các link trên để xác nhận</div>
+
+  <div class="section-title">Dán URL của web cần vượt link:</div>
+  <input type="text" id="urlInput" placeholder="https://..." autocomplete="off">
+
+  <button class="bypass-btn" id="bypassBtn">VƯỢT LINK</button>
+
+  <div class="error" id="errorMsg"></div>
+
+  <div class="status-box" id="statusBox">
+    <div class="status-row"><b>Thời gian:</b><span id="stTime">--</span></div>
+    <div class="status-row"><b>IP thiết bị:</b><span id="stIp">--</span></div>
+    <div class="status-row"><b>Thiết bị:</b><span id="stDevice">--</span></div>
+    <div class="status-row"><b>Trạng thái:</b><span id="stStatus" style="color:#00a651;font-weight:700;">Sẵn sàng</span></div>
+  </div>
+
+  <div class="log" id="logBox"></div>
+  <div class="result" id="resultBox"></div>
+  <div class="final" id="finalMsg">Bạn đã vượt qua giới hạn!</div>
+</div>
+
+<script>
+(function () {
+  const linkBtns = document.querySelectorAll('.link-btn');
+  const urlInput = document.getElementById('urlInput');
+  const bypassBtn = document.getElementById('bypassBtn');
+  const errorMsg = document.getElementById('errorMsg');
+  const statusBox = document.getElementById('statusBox');
+  const logBox = document.getElementById('logBox');
+  const resultBox = document.getElementById('resultBox');
+  const finalMsg = document.getElementById('finalMsg');
+  const stTime = document.getElementById('stTime');
+  const stIp = document.getElementById('stIp');
+  const stDevice = document.getElementById('stDevice');
+  const stStatus = document.getElementById('stStatus');
+
+  let selectedService = null;
+
+  linkBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      linkBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedService = btn.dataset.name;
+    });
+  });
+
+  // ✅ MÃ ĐÚNG -> LINK KẾT QUẢ
+  const VALID_MAP = {
+    'https://layma.net/5ABkvpfQu': 'https://www.mediafire.com/file/msusgfxw3xosdpl/AimLock+Bro.zip/file',
+    'https://link4m.net/eYerc': 'https://www.mediafire.com/file/yqefvmq4mefu7h5/Minecraft_PE_26.30_BANDISHARE.apk/file',
+    'https://azlink.io/s/x3fuww6yh3': 'https://www.mediafire.com/file/i5eioodkjudzmty/hackff+menuFFM.zip/file',
+    'https://gtraffic.io/Yv2QaKD': 'https://pastefy.app/bbSrxKOk/raw'
+  };
+
+  // ✅ DOMAIN HỢP LỆ (để phân biệt sai mã vs sai domain)
+  const VALID_DOMAINS = [
+    'https://yeumoney.com/',
+    'https://azlink.io/',
+    'https://gtraffic.io/',
+    'https://link4m.net/',
+    'https://layma.net/',
+    'https://traffic4k.com/',
+    'https://site2s.com/',
+    'https://bbmkts.com/',
+    'https://bbmkt.com/',
+    'https://ontop.link/',
+    'https://link999.win/'
+  ];
+
+  function isKnownDomain(url) {
+    return VALID_DOMAINS.some(d => url.startsWith(d));
+  }
+
+  function fakeIP() {
+    return [10, 172, 192, 113][Math.floor(Math.random() * 4)] + '.' +
+           Math.floor(Math.random() * 255) + '.' +
+           Math.floor(Math.random() * 255) + '.' +
+           Math.floor(Math.random() * 255);
+  }
+
+  // 📱 CHỈ THIẾT BỊ MOBILE
+  function deviceName() {
+    const arr = [
+      'Android 14', 'Android 13', 'Android 12', 'Android 11', 'Android 10',
+      'iOS 17', 'iOS 16', 'iOS 15', 'HarmonyOS 4.0',
+      'MIUI 14 (Android 13)', 'One UI 6 (Android 14)'
+    ];
+    return arr[Math.floor(Math.random() * arr.length)];
+  }
+
+  function nowTime() {
+    const d = new Date();
+    const p = n => String(n).padStart(2, '0');
+    return `${p(d.getDate())}/${p(d.getMonth() + 1)}/${d.getFullYear()} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`;
+  }
+
+  function resetUI() {
+    errorMsg.textContent = '';
+    logBox.innerHTML = '';
+    resultBox.style.display = 'none';
+    resultBox.innerHTML = '';
+    finalMsg.style.display = 'none';
+    statusBox.style.display = 'none';
+    stStatus.textContent = 'Sẵn sàng';
+    stStatus.style.color = '#00a651';
+  }
+
+  bypassBtn.addEventListener('click', () => {
+    resetUI();
+    const url = urlInput.value.trim();
+
+    // 1. Chỉ chấp nhận https://
+    if (!url.startsWith('https://')) {
+      errorMsg.textContent = '❌ URL không hợp lệ! Chỉ chấp nhận dạng https://';
+      return;
+    }
+
+    // 2. Bắt buộc chọn dịch vụ
+    if (!selectedService) {
+      errorMsg.textContent = '❌ Vui lòng chọn một dịch vụ link ở trên để xác nhận!';
+      return;
+    }
+
+    bypassBtn.disabled = true;
+    statusBox.style.display = 'block';
+    stTime.textContent = nowTime();
+    stIp.textContent = fakeIP();
+    stDevice.textContent = deviceName();
+
+    let countdown = 15;
+    bypassBtn.textContent = `ĐANG CHỜ... (${countdown}s)`;
+
+    const timer = setInterval(() => {
+      countdown--;
+      bypassBtn.textContent = `ĐANG CHỜ... (${countdown}s)`;
+
+      if (countdown <= 0) {
+        clearInterval(timer);
+        bypassBtn.textContent = 'VƯỢT LINK';
+        bypassBtn.disabled = false;
+
+        // ✅ ĐÚNG MÃ -> THÀNH CÔNG
+        if (VALID_MAP[url]) {
+          runSuccessFlow(VALID_MAP[url]);
+          return;
+        }
+
+        // ❌ SAI MÃ (domain đúng nhưng mã sai) -> random 85%/15%
+        if (isKnownDomain(url)) {
+          const rand = Math.random();
+          if (rand < 0.85) {
+            errorMsg.textContent = '❌ Lỗi kết nối thiết bị, vui lòng kiểm tra kết nối mạng của bạn!';
+            stStatus.textContent = 'Lỗi kết nối';
+            stStatus.style.color = '#e00000';
+          } else {
+            errorMsg.textContent = '❌ Error 404 do not accept this action';
+            stStatus.textContent = 'Error 404';
+            stStatus.style.color = '#e00000';
+          }
+          return;
+        }
+
+        // Sai domain hoàn toàn
+        errorMsg.textContent = '❌ Sai mã URL hoặc mã không tồn tại!';
+        stStatus.textContent = 'Sai mã';
+        stStatus.style.color = '#e00000';
+      }
+    }, 1000);
+  });
+
+  function runSuccessFlow(finalLink) {
+    stStatus.textContent = 'Đang xử lý...';
+    stStatus.style.color = '#ff1493';
+
+    const steps = [
+      'Đang kiểm tra kết nối...',
+      'Kết nối thành công!',
+      'Đang tải module...',
+      'Tải module hoàn tất!',
+      'Đang giả lập bypass...',
+      'Bỏ qua xác thực...',
+      'Đang xác nhận...',
+      'Bypass thành công!'
+    ];
+
+    let idx = 0;
+    logBox.innerHTML = '';
+    const stepTimer = setInterval(() => {
+      if (idx >= steps.length) {
+        clearInterval(stepTimer);
+        stStatus.textContent = 'Hoàn tất';
+        stStatus.style.color = '#00a651';
+        resultBox.style.display = 'block';
+        resultBox.innerHTML = '🔗 Link của bạn: <a href="' + finalLink + '" target="_blank">' + finalLink + '</a>';
+        finalMsg.style.display = 'block';
+        return;
+      }
+      const line = document.createElement('div');
+      line.textContent = steps[idx];
+      if (steps[idx].includes('thành công') || steps[idx].includes('hoàn tất') || steps[idx].includes('Bypass')) {
+        line.className = 'ok';
+      }
+      logBox.appendChild(line);
+      idx++;
+    }, 700);
+  }
+})();
+</script>
+</body>
+  </html>
